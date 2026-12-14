@@ -60,6 +60,12 @@ directory listing and the review metadata (test cases, commerce declaration,
 release notes) under `extensions["com.openai"]`. Reviewer credentials and the
 demo video URL are entered in the OpenAI portal, never in this repository.
 
+The package uploaded to the OpenAI directory is built with
+`scripts/build-openai-zip.sh` into `dist/`. It carries
+[`openai/mcp.json`](./openai/mcp.json) as its MCP config, which declares OAuth
+with dynamic client registration, so ChatGPT's connector registers its own
+client. Local installs keep `.mcp.json`.
+
 ## Other agents
 
 Point any MCP client that speaks streamable HTTP with OAuth at:
@@ -125,10 +131,13 @@ plugins/bridgeapp/
   .codex-plugin/plugin.json    Codex / ChatGPT manifest (OpenAI directory listing and review metadata)
   .mcp.json                    the hosted BridgeApp MCP server
   skills/                      how to work with a BridgeApp workspace
+openai/mcp.json                MCP config of the OpenAI directory package
+scripts/build-openai-zip.sh    builds the OpenAI directory package
 ```
 
-One plugin serves every client: the manifests differ, the MCP server and the
-skills are shared.
+One plugin serves every client: the manifests differ, the skills are shared,
+and so is the MCP server, except that the OpenAI directory package swaps in
+`openai/mcp.json` for `.mcp.json`.
 
 ## Skills
 

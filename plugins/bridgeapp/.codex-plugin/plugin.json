@@ -1,6 +1,6 @@
 {
   "name": "bridgeapp",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Connects your assistant to a BridgeApp workspace over MCP — tasks, chats, threads, pages, and projects — with skills for the workflows around them.",
   "author": {
     "name": "Math & Magic",
@@ -42,8 +42,7 @@
     ],
     "brandColor": "#1154EA",
     "composerIcon": "./assets/icon.svg",
-    "logo": "./assets/logo.png",
-    "screenshots": []
+    "logo": "./assets/logo.png"
   },
   "extensions": {
     "com.openai": {
