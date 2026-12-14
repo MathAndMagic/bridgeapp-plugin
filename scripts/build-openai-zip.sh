@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds the package uploaded to the OpenAI plugin directory: the plugin folder
 # with only the Codex manifest, and openai/mcp.json as its MCP config in place
-# of the .mcp.json that local installs use.
+# of the .mcp.json that local installs use. Both come from the HEAD commit, so
+# uncommitted and untracked files never reach the package.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -10,13 +11,13 @@ dist_dir="$repo_root/dist"
 package_dir="$(mktemp -d)"
 trap 'rm -rf "$package_dir"' EXIT
 
-cp -R "$repo_root/plugins/bridgeapp/." "$package_dir/"
+git -C "$repo_root" archive HEAD plugins/bridgeapp | tar -x -C "$package_dir" --strip-components=2
 rm -rf \
   "$package_dir/.mcp.json" \
   "$package_dir/.claude-plugin" \
   "$package_dir/.cursor-plugin" \
   "$package_dir/README.md"
-cp "$repo_root/openai/mcp.json" "$package_dir/mcp.json"
+git -C "$repo_root" show HEAD:openai/mcp.json > "$package_dir/mcp.json"
 
 version="$(python3 - "$package_dir/.codex-plugin/plugin.json" <<'PY'
 import json

@@ -131,10 +131,13 @@ plugins/bridgeapp/
   .codex-plugin/plugin.json    Codex / ChatGPT manifest (OpenAI directory listing and review metadata)
   .mcp.json                    the hosted BridgeApp MCP server
   skills/                      how to work with a BridgeApp workspace
+openai/mcp.json                MCP config of the OpenAI directory package
+scripts/build-openai-zip.sh    builds the OpenAI directory package
 ```
 
-One plugin serves every client: the manifests differ, the MCP server and the
-skills are shared.
+One plugin serves every client: the manifests differ, the skills are shared,
+and so is the MCP server, except that the OpenAI directory package swaps in
+`openai/mcp.json` for `.mcp.json`.
 
 ## Skills
 
