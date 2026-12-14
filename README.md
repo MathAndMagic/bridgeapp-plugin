@@ -62,9 +62,9 @@ demo video URL are entered in the OpenAI portal, never in this repository.
 
 The package uploaded to the OpenAI directory is built with
 `scripts/build-openai-zip.sh` into `dist/`. It carries
-[`openai/mcp.json`](./openai/mcp.json) as its MCP config, which declares the
-pre-registered public OAuth client for ChatGPT's connector redirect. Local
-installs keep `.mcp.json` and register their own client.
+[`openai/mcp.json`](./openai/mcp.json) as its MCP config, which declares OAuth
+with dynamic client registration, so ChatGPT's connector registers its own
+client. Local installs keep `.mcp.json`.
 
 ## Other agents
 

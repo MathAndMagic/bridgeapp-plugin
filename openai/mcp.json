@@ -1,5 +1,4 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "bridgeapp": {
       "type": "streamable-http",
@@ -10,10 +9,9 @@
             "type": "oauth",
             "authorizationUrl": "https://auth.bridgeapp.ai/oauth2/authorize",
             "tokenUrl": "https://auth.bridgeapp.ai/oauth2/token",
+            "registrationUrl": "https://auth.bridgeapp.ai/oauth2/register",
             "client": {
-              "mode": "provided",
-              "clientId": "bridge_auto_FktYDyz4v263fXeycDMD2Gid",
-              "tokenEndpointAuthMethod": "none"
+              "mode": "dcr"
             },
             "resource": "https://mcp.bridgeapp.ai/mcp",
             "baseScopes": [
