@@ -60,6 +60,12 @@ directory listing and the review metadata (test cases, commerce declaration,
 release notes) under `extensions["com.openai"]`. Reviewer credentials and the
 demo video URL are entered in the OpenAI portal, never in this repository.
 
+The package uploaded to the OpenAI directory is built with
+`scripts/build-openai-zip.sh` into `dist/`. It carries
+[`openai/mcp.json`](./openai/mcp.json) as its MCP config, which declares the
+pre-registered public OAuth client for ChatGPT's connector redirect. Local
+installs keep `.mcp.json` and register their own client.
+
 ## Other agents
 
 Point any MCP client that speaks streamable HTTP with OAuth at:
